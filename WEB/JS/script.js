@@ -141,34 +141,17 @@ function render(items) {
             contadorDiv.innerHTML = `
                 <div class="stat-pill pill-count"><span><img src="../../imagenes/funkoIcon.png" alt="Icono" class="stat-icon"></span><span><b>${items.length}</b></span><span>Funkos</span></div>
                 <div class="stat-pill pill-price blur-stat ${statsReveladas ? 'revealed' : ''}"><span>📊</span><span>Media:</span><span><b>${promedio}€</b></span></div>
+                <div class="stat-pill pill-total blur-stat ${statsReveladas ? 'revealed' : ''}"><span>💰</span><span>Inversión:</span><span><b>${totalInv.toFixed(2)}€</b></span></div>
             `;
             
-            const mediaPill = contadorDiv.querySelector('.pill-price');
-            if (mediaPill) {
-                mediaPill.onclick = () => {
+            contadorDiv.querySelectorAll('.blur-stat').forEach(pill => {
+                pill.onclick = () => {
                     statsReveladas = !statsReveladas;
                     render(items); // Re-renderizamos para sincronizar ambos indicadores
                 };
-            }
+            });
         } else {
             contadorDiv.innerHTML = '';
-        }
-    }
-
-    const footerInv = document.getElementById('footer-inversion');
-    if (footerInv) {
-        if (esModoSecreto) {
-            footerInv.innerHTML = `<div class="stat-pill pill-total blur-stat ${statsReveladas ? 'revealed' : ''}"><span>💰</span><span>Inversión:</span><span><b>${totalInv.toFixed(2)}€</b></span></div>`;
-            
-            const totalPill = footerInv.querySelector('.pill-total');
-            if (totalPill) {
-                totalPill.onclick = () => {
-                    statsReveladas = !statsReveladas;
-                    render(items);
-                };
-            }
-        } else {
-            footerInv.innerHTML = '';
         }
     }
 
