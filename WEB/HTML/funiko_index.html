@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección Funiko</title>
+    <link rel="icon" type="image/png" href="../../imagenes/funkoIcon.png">
+    <link rel="apple-touch-icon" href="../../imagenes/funkoIcon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1e293b">
+    <link rel="manifest" href="../JSON/manifest.json?v=2">
+    <link rel="stylesheet" href="../STYLES/style.css?v=1.2">
+</head>
+<body>
+
+<header>
+    <h1>
+        <img src="../../imagenes/funkoLogo.png" alt="Logo" class="header-logo"> 
+    </h1>
+    <div id="contador" class="stats-container"></div>
+</header>
+
+<div class="controls">
+    <div class="search-wrapper">
+        <input type="text" id="search-bar" placeholder="Buscar personaje..." oninput="filtrarTodo()">
+        <button class="reset-btn" onclick="resetearFiltros()" title="Limpiar todo">✕</button>
+    </div>
+    <div class="filters" id="filter-container">
+        <button id="btn-todos" class="filter-btn active" onclick="filterByCategory('todos', this)">Todas las Franquicias</button>
+    </div>
+    <div class="filters status-filters" id="status-filter-container">
+        <button id="btn-status-todos" class="filter-btn active" onclick="filterByStatus('todos', this)">Todos los Estados</button>
+        <button class="filter-btn status-btn-recibido" onclick="filterByStatus('Recibido', this)">Recibido</button>
+        <button class="filter-btn status-btn-transito" onclick="filterByStatus('En tránsito', this)">En tránsito</button>
+        <button class="filter-btn status-btn-preventa" onclick="filterByStatus('Preventa', this)">Preventa</button>
+        <button class="filter-btn btn-monitorizacion" onclick="window.location.href='monitorizacion.html'">Monitorización</button>
+    </div>
+</div>
+
+
+<div class="grid" id="collection-grid"></div>
+
+<footer class="footer-stats">
+    <div id="footer-inversion"></div>
+</footer>
+
+<!-- Modal de Contraseña -->
+<div id="passwordModal">
+    <div class="password-content">
+        <h2>Modo Privado</h2>
+        <input type="password" id="passwordInput" placeholder="Contraseña...">
+        <button class="btn-unlock" onclick="verificarPassword()">Entrar</button>
+    </div>
+</div>
+
+<!-- Modal para Detalles -->
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="cerrarModal()">&times;</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<!-- Modal para Imagen Ampliada con Navegación -->
+<div id="lightbox" class="lightbox">
+    <span class="close-lightbox" onclick="cerrarLightbox()">&times;</span>
+    <button class="nav-btn-light prev" onclick="event.stopPropagation(); cambiarFotoLightbox(-1)">❮</button>
+    <img id="img-ampliada" src="" alt="Zoom">
+    <button class="nav-btn-light next" onclick="event.stopPropagation(); cambiarFotoLightbox(1)">❯</button>
+</div>
+
+<!-- Importamos la lógica al final para que el HTML cargue primero -->
+<script src="../JS/script.js?v=1.3"></script>
+</body>
+</html>
