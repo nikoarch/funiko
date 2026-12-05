@@ -277,6 +277,7 @@ function verificarPassword() {
 }
 
 function cerrarPasswordModal() {
+    document.documentElement.classList.remove('auth-pending');
     document.getElementById('passwordModal').style.display = 'none';
 }
 
