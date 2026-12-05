@@ -222,6 +222,9 @@ h1 {
     align-items: center;
     justify-content: center;
 }
+html.auth-pending #passwordModal {
+    display: flex;
+}
 
 .password-content {
     background: var(--card);
