@@ -1,31 +1,96 @@
-# Es el ejecutable principal que llama a los otros dos que generan las BBDD de comprados y monitorizados.
-# Se ejecuta asi desde la raiz: python3 SCRIPTS/main_excel2json.py
-# (O desde dentro de SCRIPTS: python3 main_excel2json.py)
+# Se ejecuta asi: python3 SCRIPTS/excel2json.py
 
 import os
-import subprocess
-import sys
+import pandas as pd
+import json
+import random
+import string
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-
-def ejecutar_script(nombre_archivo):
-    ruta_script = os.path.join(SCRIPT_DIR, nombre_archivo)
-    print(f"--- Iniciando: {nombre_archivo} ---")
-    try:
-        # Ejecuta el script y espera a que termine
-        subprocess.run([sys.executable, ruta_script], check=True)
-        print(f"--- Finalizado con éxito: {nombre_archivo} ---\n")
-    except subprocess.CalledProcessError as e:
-        print(f"Error al ejecutar {nombre_archivo}: {e}")
-    except FileNotFoundError:
-        print(f"Error: No se encontró el archivo {ruta_script}")
-
-if __name__ == "__main__":
-    # Lista de scripts a ejecutar
-    scripts = [
-        "comprados_excel2json.py",
-        "monitorizacion_excel2json.py"
-    ]
+def ofuscar_serie(serie):
+    if pd.isnull(serie) or str(serie).strip() == "-":
+        return serie
     
-    for script in scripts:
-        ejecutar_script(script)
+    resultado = []
+    for char in str(serie):
+        if char.isalpha():
+            if char.isupper():
+                resultado.append(random.choice(string.ascii_uppercase))
+            else:
+                resultado.append(random.choice(string.ascii_lowercase))
+        elif char.isdigit():
+            resultado.append(random.choice(string.digits))
+        else:
+            resultado.append(char)
+    return "".join(resultado)
+
+def normalizar_columnas_especiales(df):
+    renombres = {}
+    for col in df.columns:
+        col_norm = (
+            str(col).strip().lower()
+            .replace('á', 'a').replace('é', 'e').replace('í', 'i')
+            .replace('ó', 'o').replace('ú', 'u')
+            .replace('.', '').replace(' ', '')
+        )
+        if col_norm == 'cartonen':
+            renombres[col] = 'cartonEn'
+        elif col_norm == 'blisteren':
+            renombres[col] = 'blisterEn'
+    if renombres:
+        df = df.rename(columns=renombres)
+    return df
+
+def excel_a_json(archivo_excel, hoja_nombre, archivo_json):
+    # Leer el Excel (Fila 7 cabeceras -> header=6)
+    df = pd.read_excel(archivo_excel, sheet_name=hoja_nombre, header=6)
+    
+    # 1. Ofuscar la columna 'nroSerie' si existe
+    if 'nroSerie' in df.columns:
+        df['nroSerie'] = df['nroSerie'].apply(ofuscar_serie)
+    
+    # --- MODIFICACIÓN: Formatear precio y gastosEnvio como "0,00€" ---
+    for col in ['precio', 'gastosEnvio']:
+        if col in df.columns:
+            df[col] = df[col].apply(
+                lambda x: f"{float(x):.2f}".replace('.', ',') + "€" if pd.notnull(x) and x != "-" else "0,00€"
+            )
+    
+    # 4. Limpiar columnas "Unnamed" y normalizar columnas especiales ('Cartón en...', 'Blister en...')
+    df = df.loc[:, ~df.columns.str.contains('^Unnamed')]
+    df = normalizar_columnas_especiales(df)
+    
+    # 5. Formatear FECHAS a DD/MM/YYYY
+    for col in df.select_dtypes(include=['datetime', 'datetimetz']).columns:
+        df[col] = df[col].dt.strftime('%d/%m/%Y')
+
+    # 6. Eliminar filas vacías y convertir NaNs a None
+    df = df.dropna(how='all')
+    datos = df.where(pd.notnull(df), None).to_dict(orient="records")
+
+    os.makedirs(os.path.dirname(archivo_json), exist_ok=True)
+    with open(archivo_json, 'w', encoding='utf-8') as f:
+        json.dump(datos, f, ensure_ascii=False, indent=4)
+
+# Configuración de rutas (funciona ejecutado desde la raíz o desde SCRIPTS/)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(SCRIPT_DIR)
+
+def localizar_excel(nombre="Funkos.xlsx"):
+    for carpeta in [ROOT_DIR, os.path.join(ROOT_DIR, "BBDD"), SCRIPT_DIR]:
+        ruta = os.path.join(carpeta, nombre)
+        if os.path.exists(ruta):
+            return ruta
+    return os.path.join(ROOT_DIR, nombre)
+
+excel_input = localizar_excel("Funkos.xlsx")
+hoja = "COMPRADOS"
+json_output = os.path.join(ROOT_DIR, "BBDD", "Funiko_BBDD.json")
+
+# Ejecución única
+excel_a_json(excel_input, hoja, json_output)
+print(f"¡Éxito! El archivo {json_output} se ha generado.")
+print("- Columna 'nroSerie' ofuscada (formato original mantenido con caracteres aleatorios).")
+print("- Fechas formateadas y columnas vacías eliminadas.")
+print(f"¡Éxito! Archivo {json_output} generado con precios formateados (ej. '16,55€').")
+
+
