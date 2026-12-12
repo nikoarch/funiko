@@ -31,12 +31,6 @@ def excel_a_json(archivo_excel, hoja_nombre, archivo_json):
     if 'nroSerie' in df.columns:
         df['nroSerie'] = df['nroSerie'].apply(ofuscar_serie)
     
-    # 2. Convertir columna 'foto' en un ARRAY (Lista)
-    if 'foto' in df.columns:
-        df['foto'] = df['foto'].apply(
-            lambda x: [item.strip() for item in str(x).split(',')] if pd.notnull(x) and str(x).strip() != "-" else []
-        )
-    
     # --- MODIFICACIÓN: Formatear precio y gastosEnvio como "0,00€" ---
     for col in ['precio', 'gastosEnvio']:
         if col in df.columns:
@@ -54,10 +48,6 @@ def excel_a_json(archivo_excel, hoja_nombre, archivo_json):
     # 6. Eliminar filas vacías y convertir NaNs a None
     df = df.dropna(how='all')
     datos = df.where(pd.notnull(df), None).to_dict(orient="records")
-    
-    if 'foto' in df.columns:
-        for fila in datos:
-            if fila['foto'] is None: fila['foto'] = []
 
     os.makedirs(os.path.dirname(archivo_json), exist_ok=True)
     with open(archivo_json, 'w', encoding='utf-8') as f:
@@ -83,7 +73,6 @@ excel_a_json(excel_input, hoja, json_output)
 print(f"¡Éxito! El archivo {json_output} se ha generado.")
 print("- Columna 'nroSerie' ofuscada (formato original mantenido con caracteres aleatorios).")
 print("- Fechas formateadas y columnas vacías eliminadas.")
-print(f"¡Listo! Columna 'foto' convertida en array.")
 print(f"¡Éxito! Archivo {json_output} generado con precios formateados (ej. '16,55€').")
 
 
