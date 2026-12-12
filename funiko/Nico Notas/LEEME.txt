@@ -1,0 +1,9 @@
+Levantar servidor web para probar:
+/home/niko/Desktop/funiko
+python -m http.server 8000
+http://localhost:8000/ (redirige automáticamente a funiko/funiko_index.html)
+
+
+Actualizar ficheros JSON:
+Bajar el excel (Funkos.xlsx) a funiko/scripts/ (o a funiko/BBDD/) y ejecutar:
+python3 funiko/scripts/generar_datos_excel.py
