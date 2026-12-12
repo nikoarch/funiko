@@ -327,8 +327,22 @@ function render(items) {
             </div>
             <div class="card-content">
                 <div class="card-img-mode">
-                    <button type="button" class="filter-btn card-mode-btn ${modoTarjeta === 'funko' ? 'active' : ''}" data-mode="funko">Funko</button>
-                    <button type="button" class="filter-btn card-mode-btn ${modoTarjeta === 'caja' ? 'active' : ''}" data-mode="caja">Caja</button>
+                    <button type="button" class="filter-btn card-mode-btn ${modoTarjeta === 'funko' ? 'active' : ''}" data-mode="funko" title="Fotos del Funko" aria-label="Fotos del Funko">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="2.5" width="16" height="11.5" rx="4" />
+                            <circle cx="9" cy="8.5" r="1.4" fill="currentColor" stroke="none" />
+                            <circle cx="15" cy="8.5" r="1.4" fill="currentColor" stroke="none" />
+                            <path d="M8.5 14v5.5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1V14" />
+                            <path d="M12 17.5v3" />
+                        </svg>
+                    </button>
+                    <button type="button" class="filter-btn card-mode-btn ${modoTarjeta === 'caja' ? 'active' : ''}" data-mode="caja" title="Fotos de la Caja" aria-label="Fotos de la Caja">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4.5" y="2.5" width="15" height="19" rx="2" />
+                            <rect x="7" y="7.5" width="10" height="11.5" rx="1" />
+                            <path d="M4.5 5.5h15" />
+                        </svg>
+                    </button>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
                     <div style="display:flex; flex-direction:column;">
