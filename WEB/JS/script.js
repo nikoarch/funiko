@@ -1,6 +1,7 @@
 let datosCompletos = [];
 let categoriaActual = 'todos';
 let filtroEstadoActual = 'todos';
+let modoImagenesActual = 'funko';
 let currentSearchTerm = '';
 
 // Función para escapar HTML y prevenir XSS
@@ -278,10 +279,10 @@ function render(items) {
 
     items.forEach((item, index) => {
         const realID = datosCompletos.indexOf(item);
-        const fotos = (Array.isArray(item.foto) && item.foto.length > 0)
-            ? item.foto
-            : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
-        if (!(realID in indicesFotos)) indicesFotos[realID] = 0;
+        const fotos = obtenerFotosVisibles(item);
+        if (!(realID in indicesFotos) || indicesFotos[realID] >= fotos.length || indicesFotos[realID] < 0) {
+            indicesFotos[realID] = 0;
+        }
 
         let claseEstado = 'estado-default';
         const estadoLimpio = item.estadoPedido ? item.estadoPedido.toLowerCase().trim() : '';
@@ -405,10 +406,29 @@ function verFichaTecnica(id) {
     history.pushState({ modal: true }, "");
 }
 
+function obtenerFotosVisibles(item) {
+    const fotosTotales = (Array.isArray(item.foto) && item.foto.length > 0)
+        ? item.foto
+        : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
+
+    const soloPlaceholder = fotosTotales.length === 1 && fotosTotales[0].includes('funkoLogoNOHAYFOTO');
+    if (soloPlaceholder) {
+        return fotosTotales;
+    }
+
+    if (modoImagenesActual === 'caja') {
+        const fotosCaja = fotosTotales.length > 4 ? fotosTotales.slice(-6) : [];
+        return fotosCaja.length > 0 ? fotosCaja : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
+    }
+
+    const fotosFunko = fotosTotales.slice(0, 4);
+    return fotosFunko.length > 0 ? fotosFunko : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
+}
+
 function cambiarFoto(id, dir) {
     const item = datosCompletos[id];
     if (!item) return;
-    const fotos = (Array.isArray(item.foto) && item.foto.length > 0) ? item.foto : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
+    const fotos = obtenerFotosVisibles(item);
     if (fotos.length <= 1) return;
 
     const imgElement = document.getElementById(`img-${id}`);
@@ -450,7 +470,10 @@ function cambiarFoto(id, dir) {
 function abrirLightbox(id) {
     idAbiertoLightbox = id;
     const item = datosCompletos[id];
-    const fotos = (Array.isArray(item.foto) && item.foto.length > 0) ? item.foto : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
+    const fotos = obtenerFotosVisibles(item);
+    if (!(id in indicesFotos) || indicesFotos[id] >= fotos.length || indicesFotos[id] < 0) {
+        indicesFotos[id] = 0;
+    }
     const imgAmpliada = document.getElementById('img-ampliada');
     imgAmpliada.src = getSafeUrl(fotos[indicesFotos[id]]);
     imgAmpliada.classList.remove('img-changing');
@@ -510,6 +533,16 @@ function filterByStatus(status, btn) {
     document.querySelectorAll('#status-filter-container .filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     filtroEstadoActual = status;
+    filtrarTodo();
+}
+
+function seleccionarModoImagenes(modo, btn) {
+    document.querySelectorAll('#image-mode-container .filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    modoImagenesActual = (modo === 'caja') ? 'caja' : 'funko';
+    Object.keys(indicesFotos).forEach(key => {
+        indicesFotos[key] = 0;
+    });
     filtrarTodo();
 }
 
