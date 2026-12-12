@@ -7,3 +7,16 @@ http://localhost:8000/ (redirige automáticamente a funiko/funiko_index.html)
 Actualizar ficheros JSON:
 Bajar el excel (Funkos.xlsx) a funiko/scripts/ (o a funiko/BBDD/) y ejecutar:
 python3 funiko/scripts/generar_datos_excel.py
+
+
+Github desde aqui: Tengo que darle un nuevo token ya que para que rule le pongo
+uno que dure solo 1 día. Eso se hace pinchando en mi imagen de perfile (arriba a
+la derecha) -> settings -> Developer Settings -> personal-access-tokens ->
+Fine-grained tokens y pinchar en el que he creado (Para Google AI Studio) y
+regenerar el token, luego pasarselo a este en el chat y luego lo que pongo aqui
+debajo.
+NOTA: es importante que Abre Permissions → Repository permissions, busca
+Contents y cámbialo de Read-only a Read and write.
+A partir de ahora, cuando quieras sincronizar en cualquier sentido, solo tienes
+que decírmelo (por ejemplo "sube los cambios a GitHub" o "baja los cambios de
+GitHub").
