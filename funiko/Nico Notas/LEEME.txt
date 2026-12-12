@@ -20,3 +20,5 @@ Contents y cámbialo de Read-only a Read and write.
 A partir de ahora, cuando quieras sincronizar en cualquier sentido, solo tienes
 que decírmelo (por ejemplo "sube los cambios a GitHub" o "baja los cambios de
 GitHub").
+
+test
