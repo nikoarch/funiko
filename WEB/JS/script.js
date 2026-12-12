@@ -1,7 +1,6 @@
 let datosCompletos = [];
 let categoriaActual = 'todos';
 let filtroEstadoActual = 'todos';
-let modoImagenesActual = 'funko';
 let currentSearchTerm = '';
 
 // Función para escapar HTML y prevenir XSS
@@ -35,6 +34,7 @@ function highlight(text, term) {
 
 let statsReveladas = false;
 let indicesFotos = {};
+let modosImagenes = {};
 let idAbiertoLightbox = null;
 let xDown = null;                                                        
 let yDown = null;
@@ -219,9 +219,10 @@ async function cargarDatos() {
 
         integrarMultimediaDesdeImagenes(datosCompletos, datosImagenes);
         
-        // Inicializamos los índices de fotos para todos los elementos
+        // Inicializamos los índices de fotos y modo de vista para todos los elementos
         datosCompletos.forEach((_, index) => {
             indicesFotos[index] = 0;
+            modosImagenes[index] = 'funko';
         });
 
         generarBotonesFiltro();
@@ -279,7 +280,9 @@ function render(items) {
 
     items.forEach((item, index) => {
         const realID = datosCompletos.indexOf(item);
-        const fotos = obtenerFotosVisibles(item);
+        const modoTarjeta = modosImagenes[realID] || 'funko';
+        if (!(realID in modosImagenes)) modosImagenes[realID] = modoTarjeta;
+        const fotos = obtenerFotosVisibles(item, realID);
         if (!(realID in indicesFotos) || indicesFotos[realID] >= fotos.length || indicesFotos[realID] < 0) {
             indicesFotos[realID] = 0;
         }
@@ -292,6 +295,7 @@ function render(items) {
 
         const card = document.createElement('div');
         card.className = 'card';
+        card.dataset.realId = realID;
         
         // Lógica específica para el badge de precio (mostrar N/A si es 0)
         const precioBadge = (() => {
@@ -313,16 +317,19 @@ function render(items) {
                 <img id="img-${realID}" src="${safeFotoUrl}" onerror="this.onerror=null;this.src='../../imagenes/funkoLogoNOHAYFOTO.jpg'">
                 ${esModoSecreto ? `<div class="price-badge">${precioBadge}</div>` : ''}
                 <div class="status-badge ${claseEstado}">${f(item.estadoPedido)}</div>
-                ${fotos.length > 1 ? `
-                <div class="nav-overlay">
+                <div class="nav-overlay" style="display:${fotos.length > 1 ? 'flex' : 'none'};">
                     <button class="nav-btn prev-btn">❮</button>
                     <button class="nav-btn next-btn">❯</button>
                 </div>
-                <div class="foto-counter" id="count-${realID}" style="position:absolute; bottom:8px; right:12px; font-size:0.75rem; background:rgba(0,0,0,0.6); padding:2px 8px; border-radius:10px; color:white;">
+                <div class="foto-counter" id="count-${realID}" style="display:${fotos.length > 1 ? 'block' : 'none'}; position:absolute; bottom:8px; right:12px; font-size:0.75rem; background:rgba(0,0,0,0.6); padding:2px 8px; border-radius:10px; color:white;">
                     ${indicesFotos[realID] + 1}/${fotos.length}
-                </div>` : ''}
+                </div>
             </div>
             <div class="card-content">
+                <div class="card-img-mode">
+                    <button type="button" class="filter-btn card-mode-btn ${modoTarjeta === 'funko' ? 'active' : ''}" data-mode="funko">Funko</button>
+                    <button type="button" class="filter-btn card-mode-btn ${modoTarjeta === 'caja' ? 'active' : ''}" data-mode="caja">Caja</button>
+                </div>
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
                     <div style="display:flex; flex-direction:column;">
                         <span class="category-tag">${f(item.franquicia)}</span>
@@ -347,6 +354,10 @@ function render(items) {
         const btnNext = card.querySelector('.next-btn');
         if(btnPrev) btnPrev.onclick = (e) => { e.stopPropagation(); cambiarFoto(realID, -1); };
         if(btnNext) btnNext.onclick = (e) => { e.stopPropagation(); cambiarFoto(realID, 1); };
+
+        card.querySelectorAll('.card-mode-btn').forEach(btn => {
+            btn.onclick = () => cambiarModoTarjeta(realID, btn.dataset.mode, card);
+        });
 
         card.querySelector('.btn-detail-trigger').onclick = () => verFichaTecnica(realID);
 
@@ -406,7 +417,8 @@ function verFichaTecnica(id) {
     history.pushState({ modal: true }, "");
 }
 
-function obtenerFotosVisibles(item) {
+function obtenerFotosVisibles(item, realID) {
+    const modo = (realID !== undefined && modosImagenes[realID]) ? modosImagenes[realID] : 'funko';
     const fotosTotales = (Array.isArray(item.foto) && item.foto.length > 0)
         ? item.foto
         : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
@@ -416,7 +428,7 @@ function obtenerFotosVisibles(item) {
         return fotosTotales;
     }
 
-    if (modoImagenesActual === 'caja') {
+    if (modo === 'caja') {
         const fotosCaja = fotosTotales.length > 4 ? fotosTotales.slice(-6) : [];
         return fotosCaja.length > 0 ? fotosCaja : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
     }
@@ -425,10 +437,49 @@ function obtenerFotosVisibles(item) {
     return fotosFunko.length > 0 ? fotosFunko : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
 }
 
+function cambiarModoTarjeta(realID, modo, card) {
+    const item = datosCompletos[realID];
+    if (!item) return;
+
+    const nuevoModo = (modo === 'caja') ? 'caja' : 'funko';
+    if ((modosImagenes[realID] || 'funko') === nuevoModo) return;
+
+    modosImagenes[realID] = nuevoModo;
+    indicesFotos[realID] = 0;
+
+    card.querySelectorAll('.card-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === nuevoModo);
+    });
+
+    const fotos = obtenerFotosVisibles(item, realID);
+    const imgElement = document.getElementById(`img-${realID}`);
+    const navOverlay = card.querySelector('.nav-overlay');
+    const countElement = document.getElementById(`count-${realID}`);
+
+    if (navOverlay) {
+        navOverlay.style.display = fotos.length > 1 ? 'flex' : 'none';
+    }
+    if (countElement) {
+        countElement.style.display = fotos.length > 1 ? 'block' : 'none';
+        countElement.innerText = `1/${fotos.length}`;
+    }
+
+    if (imgElement) {
+        imgElement.classList.add('img-changing');
+        setTimeout(() => {
+            imgElement.src = getSafeUrl(fotos[0]);
+            const finalizar = () => imgElement.classList.remove('img-changing');
+            if (imgElement.complete) finalizar();
+            else imgElement.onload = finalizar;
+            setTimeout(finalizar, 400);
+        }, 120);
+    }
+}
+
 function cambiarFoto(id, dir) {
     const item = datosCompletos[id];
     if (!item) return;
-    const fotos = obtenerFotosVisibles(item);
+    const fotos = obtenerFotosVisibles(item, id);
     if (fotos.length <= 1) return;
 
     const imgElement = document.getElementById(`img-${id}`);
@@ -470,7 +521,7 @@ function cambiarFoto(id, dir) {
 function abrirLightbox(id) {
     idAbiertoLightbox = id;
     const item = datosCompletos[id];
-    const fotos = obtenerFotosVisibles(item);
+    const fotos = obtenerFotosVisibles(item, id);
     if (!(id in indicesFotos) || indicesFotos[id] >= fotos.length || indicesFotos[id] < 0) {
         indicesFotos[id] = 0;
     }
@@ -533,16 +584,6 @@ function filterByStatus(status, btn) {
     document.querySelectorAll('#status-filter-container .filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     filtroEstadoActual = status;
-    filtrarTodo();
-}
-
-function seleccionarModoImagenes(modo, btn) {
-    document.querySelectorAll('#image-mode-container .filter-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    modoImagenesActual = (modo === 'caja') ? 'caja' : 'funko';
-    Object.keys(indicesFotos).forEach(key => {
-        indicesFotos[key] = 0;
-    });
     filtrarTodo();
 }
 
