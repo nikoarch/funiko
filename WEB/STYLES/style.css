@@ -83,7 +83,7 @@ h1 { font-size: 2rem; margin-bottom: 10px; }
 .estado-preventa { background: #991b1b; color: #fecaca; border: 1px solid #ef4444; } /* Rojo más vibrante */
 .estado-default { background: #334155; color: #cbd5e1; border: 1px solid #475569; }
 
-.card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+.card-content { padding: 12px 20px 20px; flex-grow: 1; display: flex; flex-direction: column; }
 .category-tag { color: var(--primary); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
 .tvshow-tag { color: var(--muted); font-size: 0.7rem; font-weight: 600; margin-top: -2px; }
 .nro-funko-tag { background: var(--border); color: var(--text); font-size: 1rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; opacity: 0.8; }
@@ -103,10 +103,10 @@ h1 { font-size: 2rem; margin-bottom: 10px; }
 
 h3 { margin: 5px 0 15px; font-size: 1.3rem; color: white; line-height: 1.2; }
 
-.card-img-mode { display: flex; gap: 6px; margin-top: auto; margin-bottom: 10px; }
-.card-mode-btn { padding: 4px 12px; font-size: 0.85rem; border-radius: 16px; }
+.card-img-mode { display: flex; gap: 6px; margin: 0 0 10px 0; }
+.card-mode-btn { padding: 3px 10px; font-size: 0.72rem; border-radius: 12px; line-height: 1.2; }
 
-.btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 0; }
+.btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; }
 .btn-detail { padding: 10px; background: #334155; border: 1px solid #475569; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; }
 .btn-video { padding: 10px; background: var(--accent); color: white; text-decoration: none; border-radius: 10px; font-weight: bold; text-align: center; }
 
@@ -188,13 +188,13 @@ h1 {
     
     .filters { width: 100%; gap: 4px; }
     .filter-btn { padding: 5px 8px; font-size: 0.8rem; border-radius: 15px; }
-    .card-img-mode { gap: 5px; margin-bottom: 8px; }
-    .card-mode-btn { padding: 4px 10px; font-size: 0.78rem; }
+    .card-img-mode { gap: 5px; margin: 0 0 8px 0; }
+    .card-mode-btn { padding: 3px 9px; font-size: 0.68rem; border-radius: 12px; }
     
     .grid { grid-template-columns: 1fr; gap: 20px; padding: 0 10px; width: 100%; }
     .card-img-container { height: auto; min-height: 0; aspect-ratio: auto; background: transparent; }
     .card img { height: auto; width: 100%; object-fit: cover; display: block; }
-    .card-content { padding: 15px; }
+    .card-content { padding: 10px 15px 15px; }
     h3 { font-size: 1.2rem; margin: 5px 0 12px; white-space: normal; overflow: visible; text-overflow: clip; }
     
     .category-tag { font-size: 0.65rem; }
