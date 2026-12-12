@@ -55,15 +55,15 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 
 def localizar_excel(nombre="Funkos.xlsx"):
-    for carpeta in [ROOT_DIR, os.path.join(ROOT_DIR, "BBDD"), SCRIPT_DIR]:
+    for carpeta in [SCRIPT_DIR, ROOT_DIR, os.path.join(ROOT_DIR, "BBDD")]:
         ruta = os.path.join(carpeta, nombre)
         if os.path.exists(ruta):
             return ruta
-    return os.path.join(ROOT_DIR, nombre)
+    return os.path.join(SCRIPT_DIR, nombre)
 
 excel_input = localizar_excel("Funkos.xlsx")
 hoja = "MONITORIZACION"
-json_output = os.path.join(ROOT_DIR, "BBDD", "Monitorizacion_BBDD.json")
+json_output = os.path.join(SCRIPT_DIR, "Monitorizacion_BBDD.json")
 
 # Ejecución única
 excel_a_json(excel_input, hoja, json_output)
