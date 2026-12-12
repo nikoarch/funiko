@@ -56,7 +56,9 @@ h1 { font-size: 2rem; margin-bottom: 10px; }
 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .status-filters { margin-top: 5px; }
+.image-mode-filters { margin-top: 2px; }
 .filter-btn { padding: 8px 16px; border: 1px solid var(--border); border-radius: 20px; background: var(--pill-bg); color: var(--muted); cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 1.1rem; }
+.image-mode-filters .filter-btn { padding: 6px 14px; font-size: 0.95rem; }
 .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 /* Estilos específicos para botones de estado cuando están activos */
@@ -185,6 +187,7 @@ h1 {
     
     .filters { width: 100%; gap: 4px; }
     .filter-btn { padding: 5px 8px; font-size: 0.8rem; border-radius: 15px; }
+    .image-mode-filters .filter-btn { padding: 4px 10px; font-size: 0.78rem; }
     
     .grid { grid-template-columns: 1fr; gap: 20px; padding: 0 10px; width: 100%; }
     .card-img-container { height: auto; min-height: 0; aspect-ratio: auto; background: transparent; }
