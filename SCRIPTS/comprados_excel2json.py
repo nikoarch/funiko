@@ -30,6 +30,23 @@ def json_serial(obj):
         return obj.strftime('%d/%m/%Y')
     return str(obj)
 
+def normalizar_columnas_especiales(df):
+    renombres = {}
+    for col in df.columns:
+        col_norm = (
+            str(col).strip().lower()
+            .replace('á', 'a').replace('é', 'e').replace('í', 'i')
+            .replace('ó', 'o').replace('ú', 'u')
+            .replace('.', '').replace(' ', '')
+        )
+        if col_norm == 'cartonen':
+            renombres[col] = 'cartonEn'
+        elif col_norm == 'blisteren':
+            renombres[col] = 'blisterEn'
+    if renombres:
+        df = df.rename(columns=renombres)
+    return df
+
 def excel_a_json(archivo_excel, hoja_nombre, archivo_json):
     # Leer el Excel (Fila 7 cabeceras -> header=6)
     df = pd.read_excel(archivo_excel, sheet_name=hoja_nombre, header=6)
@@ -49,8 +66,9 @@ def excel_a_json(archivo_excel, hoja_nombre, archivo_json):
                 lambda x: f"{float(x):.2f}".replace('.', ',') + "€" if pd.notnull(x) and x != "-" else "0,00€"
             )
     
-    # 4. Limpiar columnas "Unnamed"
+    # 4. Limpiar columnas "Unnamed" y normalizar columnas especiales ('Cartón en...', 'Blister en...')
     df = df.loc[:, ~df.columns.str.contains('^Unnamed')]
+    df = normalizar_columnas_especiales(df)
     
     # 5. Formatear FECHAS a DD/MM/YYYY
     # Buscamos columnas que contengan "fecha" o que sean de tipo datetime
