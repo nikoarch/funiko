@@ -404,6 +404,8 @@ function verFichaTecnica(id) {
         return highlight(esc(val), currentSearchTerm);
     };
     const sub = item.subtienda && item.subtienda !== '-' ? ` (${f(item.subtienda)})` : '';
+    const cartonEn = item.cartonEn ?? item['Cartón en...'] ?? item['Carton en...'];
+    const blisterEn = item.blisterEn ?? item['Blister en...'] ?? item['Blister en...'];
     const waveStyle = (item.fullWave === 'Si' || item.fullWave === 'So') ? 'color:#6ee7b7; font-weight:800;' : '';
     
     // Si tvShow es igual a franquicia, mostramos "TV Show" para evitar repetición
@@ -420,6 +422,8 @@ function verFichaTecnica(id) {
             ${esModoSecreto ? `<div class="info-item">Gastos Envío<b>${f(item.gastosEnvio)}</b></div>` : ''}
             <div class="info-item">Full Wave<b style="${waveStyle}">${f(item.fullWave)}</b></div>
             <div class="info-item">Estado Pieza<b>${f(item.estado)}</b></div>
+            <div class="info-item">Cartón en<b>${f(cartonEn)}</b></div>
+            <div class="info-item">Blister en<b>${f(blisterEn)}</b></div>
         </div>
         <div class="notes-box" style="margin-top: 15px; border-left-color: #a855f7;"><strong>✨ Especial:</strong><br>${f(item.caracteristicasEspeciales) === 'N/A' ? 'Sin características especiales.' : f(item.caracteristicasEspeciales)}</div>
         <div class="notes-box" style="margin-top: 15px; border-left-color: #eab308;"><strong>📦 Estado Caja:</strong><br>${f(item.estadoCaja) === 'N/A' ? 'Sin detalles del estado.' : f(item.estadoCaja)}</div>
