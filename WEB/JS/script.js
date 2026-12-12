@@ -92,11 +92,131 @@ function cerrarPasswordModal() {
     document.getElementById('passwordModal').style.display = 'none';
 }
 
+function normalizarClaveTexto(texto) {
+    if (texto === null || texto === undefined) return '';
+    return String(texto)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+}
+
+function normalizarRutaImagen(ruta) {
+    if (!ruta || typeof ruta !== 'string') return '';
+    const limpia = ruta.trim();
+    if (!limpia) return '';
+    if (limpia.startsWith('http') || limpia.startsWith('imagenes/') || limpia.startsWith('../../imagenes/')) {
+        return limpia;
+    }
+    if (limpia.startsWith('funkos/')) {
+        return 'imagenes/' + limpia;
+    }
+    return 'imagenes/funkos/' + limpia;
+}
+
+function integrarMultimediaDesdeImagenes(datosCompras, datosImagenes) {
+    const listaImagenes = Array.isArray(datosImagenes) ? datosImagenes : [];
+
+    const conteoComprasPorNro = {};
+    datosCompras.forEach(item => {
+        const nro = String(item.nroFunko ?? '').trim();
+        if (nro) conteoComprasPorNro[nro] = (conteoComprasPorNro[nro] || 0) + 1;
+    });
+
+    const porId = new Map();
+    const porNroYNombre = new Map();
+    const porNro = new Map();
+
+    listaImagenes.forEach(entry => {
+        if (!entry || typeof entry !== 'object') return;
+        const idNorm = normalizarClaveTexto(entry.id);
+        if (idNorm) porId.set(idNorm, entry);
+
+        const nroRaw = String(entry.nroFunko ?? '').trim();
+        const nroNorm = normalizarClaveTexto(nroRaw);
+        const nombreNorm = normalizarClaveTexto(entry.nombreFunko);
+        if (nroNorm && nombreNorm) {
+            porNroYNombre.set(`${nroNorm}|${nombreNorm}`, entry);
+        }
+
+        if (nroRaw) {
+            if (!porNro.has(nroRaw)) porNro.set(nroRaw, []);
+            porNro.get(nroRaw).push(entry);
+        }
+    });
+
+    datosCompras.forEach(item => {
+        const nroRaw = String(item.nroFunko ?? '').trim();
+        const nroNorm = normalizarClaveTexto(nroRaw);
+        const personajeNorm = normalizarClaveTexto(item.personaje);
+        const idItemNorm = normalizarClaveTexto(item.id);
+
+        let match = null;
+
+        if (idItemNorm && porId.has(idItemNorm)) {
+            match = porId.get(idItemNorm);
+        } else if (nroNorm && personajeNorm) {
+            match = porId.get(`${nroNorm}_${personajeNorm}`) || porNroYNombre.get(`${nroNorm}|${personajeNorm}`) || null;
+        }
+
+        if (!match && nroRaw && porNro.has(nroRaw)) {
+            const candidatos = porNro.get(nroRaw);
+            if (candidatos.length === 1 && conteoComprasPorNro[nroRaw] === 1) {
+                match = candidatos[0];
+            } else if (personajeNorm) {
+                const tokensPersonaje = personajeNorm.split('_').filter(Boolean);
+                const coincidencias = candidatos.filter(cand => {
+                    const nomCand = normalizarClaveTexto(cand.nombreFunko);
+                    if (!nomCand) return false;
+                    const tokensCand = nomCand.split('_').filter(Boolean);
+                    return tokensCand.some(t => t.length >= 3 && tokensPersonaje.includes(t)) ||
+                           personajeNorm.includes(nomCand) ||
+                           nomCand.includes(personajeNorm);
+                });
+                if (coincidencias.length === 1) {
+                    match = coincidencias[0];
+                }
+            }
+        }
+
+        if (match && Array.isArray(match.imagenes) && match.imagenes.length > 0) {
+            item.foto = match.imagenes.map(normalizarRutaImagen).filter(Boolean);
+        } else if (Array.isArray(item.foto) && item.foto.length > 0) {
+            item.foto = item.foto.map(normalizarRutaImagen).filter(Boolean);
+        } else {
+            item.foto = ['imagenes/funkoLogoNOHAYFOTO.jpg'];
+        }
+
+        if (match && match.video !== undefined && match.video !== null && String(match.video).trim() !== '') {
+            item.video = String(match.video).trim();
+        } else if (!item.video) {
+            item.video = '#';
+        }
+    });
+}
+
 async function cargarDatos() {
     try {
-        const respuesta = await fetch('../../BBDD/Funiko_BBDD.json?t=' + new Date().getTime());
-        if (!respuesta.ok) throw new Error("JSON no encontrado");
-        datosCompletos = await respuesta.json();
+        const cacheBust = new Date().getTime();
+        const [resCompras, resImagenes] = await Promise.all([
+            fetch('../../BBDD/Funiko_BBDD.json?t=' + cacheBust),
+            fetch('../../BBDD/BBDD_Imagenes.json?t=' + cacheBust).catch(() => null)
+        ]);
+
+        if (!resCompras.ok) throw new Error("JSON de comprados no encontrado");
+        datosCompletos = await resCompras.json();
+
+        let datosImagenes = [];
+        if (resImagenes && resImagenes.ok) {
+            try {
+                datosImagenes = await resImagenes.json();
+            } catch (errImg) {
+                console.warn("Error al leer BBDD_Imagenes.json:", errImg);
+            }
+        }
+
+        integrarMultimediaDesdeImagenes(datosCompletos, datosImagenes);
         
         // Inicializamos los índices de fotos para todos los elementos
         datosCompletos.forEach((_, index) => {
@@ -158,7 +278,9 @@ function render(items) {
 
     items.forEach((item, index) => {
         const realID = datosCompletos.indexOf(item);
-        const fotos = Array.isArray(item.foto) ? item.foto : [item.foto];
+        const fotos = (Array.isArray(item.foto) && item.foto.length > 0)
+            ? item.foto
+            : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
         if (!(realID in indicesFotos)) indicesFotos[realID] = 0;
 
         let claseEstado = 'estado-default';
@@ -182,12 +304,12 @@ function render(items) {
         const safeFotoUrl = getSafeUrl(rawFoto);
 
         // Validar link de video
-        const rawVideo = (item.video && typeof item.video === 'string') ? item.video : '';
+        const rawVideo = (item.video && typeof item.video === 'string') ? item.video.trim() : '';
         const esVideoSeguro = rawVideo.startsWith('http');
 
         card.innerHTML = `
             <div class="card-img-container" style="touch-action: pan-y;">
-                <img id="img-${realID}" src="${safeFotoUrl}" onerror="this.src='https://via.placeholder.com'">
+                <img id="img-${realID}" src="${safeFotoUrl}" onerror="this.onerror=null;this.src='../../imagenes/funkoLogoNOHAYFOTO.jpg'">
                 ${esModoSecreto ? `<div class="price-badge">${precioBadge}</div>` : ''}
                 <div class="status-badge ${claseEstado}">${f(item.estadoPedido)}</div>
                 ${fotos.length > 1 ? `
@@ -286,7 +408,7 @@ function verFichaTecnica(id) {
 function cambiarFoto(id, dir) {
     const item = datosCompletos[id];
     if (!item) return;
-    const fotos = Array.isArray(item.foto) ? item.foto : [item.foto];
+    const fotos = (Array.isArray(item.foto) && item.foto.length > 0) ? item.foto : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
     if (fotos.length <= 1) return;
 
     const imgElement = document.getElementById(`img-${id}`);
@@ -328,7 +450,7 @@ function cambiarFoto(id, dir) {
 function abrirLightbox(id) {
     idAbiertoLightbox = id;
     const item = datosCompletos[id];
-    const fotos = Array.isArray(item.foto) ? item.foto : [item.foto];
+    const fotos = (Array.isArray(item.foto) && item.foto.length > 0) ? item.foto : ['imagenes/funkoLogoNOHAYFOTO.jpg'];
     const imgAmpliada = document.getElementById('img-ampliada');
     imgAmpliada.src = getSafeUrl(fotos[indicesFotos[id]]);
     imgAmpliada.classList.remove('img-changing');
