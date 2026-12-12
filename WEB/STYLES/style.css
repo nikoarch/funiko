@@ -104,7 +104,8 @@ h1 { font-size: 2rem; margin-bottom: 10px; }
 h3 { margin: 5px 0 15px; font-size: 1.3rem; color: white; line-height: 1.2; }
 
 .card-img-mode { display: flex; gap: 6px; margin: 0 0 10px 0; }
-.card-mode-btn { padding: 3px 10px; font-size: 0.72rem; border-radius: 12px; line-height: 1.2; }
+.card-mode-btn { display: inline-flex; align-items: center; justify-content: center; padding: 4px 8px; border-radius: 10px; line-height: 1; }
+.card-mode-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
 
 .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; }
 .btn-detail { padding: 10px; background: #334155; border: 1px solid #475569; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; }
@@ -189,7 +190,8 @@ h1 {
     .filters { width: 100%; gap: 4px; }
     .filter-btn { padding: 5px 8px; font-size: 0.8rem; border-radius: 15px; }
     .card-img-mode { gap: 5px; margin: 0 0 8px 0; }
-    .card-mode-btn { padding: 3px 9px; font-size: 0.68rem; border-radius: 12px; }
+    .card-mode-btn { padding: 4px 7px; border-radius: 10px; }
+    .card-mode-btn svg { width: 14px; height: 14px; }
     
     .grid { grid-template-columns: 1fr; gap: 20px; padding: 0 10px; width: 100%; }
     .card-img-container { height: auto; min-height: 0; aspect-ratio: auto; background: transparent; }
