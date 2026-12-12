@@ -249,7 +249,7 @@ function render(items) {
 
     items.forEach(item => {
         // Limpiamos el texto: quitamos '€', cambiamos ',' por '.' y quitamos espacios
-        const precioLimpio = item.precio.replace('€','').replace(',','.').trim();
+        const precioLimpio = String(item.precio ?? '').replace('€','').replace(',','.').trim();
         const p = parseFloat(precioLimpio);
         
         if(!isNaN(p) && p > 0) { 
@@ -299,7 +299,7 @@ function render(items) {
         
         // Lógica específica para el badge de precio (mostrar N/A si es 0)
         const precioBadge = (() => {
-            const lp = item.precio.replace('€','').replace(',','.').trim();
+            const lp = String(item.precio ?? '').replace('€','').replace(',','.').trim();
             const val = parseFloat(lp);
             return (isNaN(val) || val <= 0 || item.precio === '-') ? 'N/A' : esc(item.precio);
         })();
