@@ -1,6 +1,7 @@
 # Se ejecuta asi: python3 SCRIPTS/excel2json.py
 
 import os
+import math
 import pandas as pd
 import json
 import random
@@ -40,6 +41,22 @@ def normalizar_columnas_especiales(df):
         df = df.rename(columns=renombres)
     return df
 
+def limpiar_valores_nulos(datos):
+    limpios = []
+    for fila in datos:
+        nueva_fila = {}
+        for k, v in fila.items():
+            if v is None:
+                nueva_fila[k] = None
+            elif isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
+                nueva_fila[k] = None
+            elif not isinstance(v, (list, dict)) and pd.isna(v):
+                nueva_fila[k] = None
+            else:
+                nueva_fila[k] = v
+        limpios.append(nueva_fila)
+    return limpios
+
 def excel_a_json(archivo_excel, hoja_nombre, archivo_json):
     # Leer el Excel (Fila 7 cabeceras -> header=6)
     df = pd.read_excel(archivo_excel, sheet_name=hoja_nombre, header=6)
@@ -63,13 +80,14 @@ def excel_a_json(archivo_excel, hoja_nombre, archivo_json):
     for col in df.select_dtypes(include=['datetime', 'datetimetz']).columns:
         df[col] = df[col].dt.strftime('%d/%m/%Y')
 
-    # 6. Eliminar filas vacías y convertir NaNs a None
+    # 6. Eliminar filas vacías y convertir NaNs a None (evitando NaN inválido en JSON)
     df = df.dropna(how='all')
-    datos = df.where(pd.notnull(df), None).to_dict(orient="records")
+    datos = df.astype(object).where(pd.notnull(df), None).to_dict(orient="records")
+    datos = limpiar_valores_nulos(datos)
 
     os.makedirs(os.path.dirname(archivo_json), exist_ok=True)
     with open(archivo_json, 'w', encoding='utf-8') as f:
-        json.dump(datos, f, ensure_ascii=False, indent=4)
+        json.dump(datos, f, ensure_ascii=False, indent=4, allow_nan=False)
 
 # Configuración de rutas (funciona ejecutado desde la raíz o desde SCRIPTS/)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
