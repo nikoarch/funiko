@@ -116,7 +116,7 @@ def localizar_excel(nombre="Funkos.xlsx"):
 
 excel_input = localizar_excel("Funkos.xlsx")
 hoja = "COMPRADOS"
-json_output = os.path.join(SCRIPT_DIR, "BBDD_comprados.json")
+json_output = os.path.join(APP_DIR, "BBDD", "BBDD_comprados.json")
 
 # Ejecución única
 excel_a_json(excel_input, hoja, json_output)

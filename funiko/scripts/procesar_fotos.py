@@ -20,8 +20,11 @@ FICHERO_LISTADO = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\lista_
 # Subdirectorio destino
 DIRECTORIO_PROCESADOS = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\Procesados"
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+APP_DIR = SCRIPT_DIR.parent
+
 # JSON de salida
-FICHERO_JSON = Path(r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\BBDD_imagenes_y_videos.json")
+FICHERO_JSON = APP_DIR / "BBDD" / "BBDD_imagenes_y_videos.json"
 
 # ============================================================
 # CONFIGURACIÓN FIJA
@@ -133,6 +136,7 @@ def cargar_json(ruta_json):
 
 
 def guardar_json(ruta_json, datos):
+    Path(ruta_json).parent.mkdir(parents=True, exist_ok=True)
     with open(ruta_json, "w", encoding="utf-8") as f:
         json.dump(
             datos,
