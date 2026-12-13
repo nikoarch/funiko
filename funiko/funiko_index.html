@@ -70,12 +70,12 @@
 <!-- Modal para Imagen Ampliada con Navegación -->
 <div id="lightbox" class="lightbox">
     <span class="close-lightbox" onclick="cerrarLightbox()">&times;</span>
-    <button class="nav-btn-light prev" onclick="event.stopPropagation(); cambiarFotoLightbox(-1)">❮</button>
+    <button class="nav-btn-light prev" onclick="event.stopPropagation(); cambiarFotoLightbox(1)">❮</button>
     <img id="img-ampliada" src="" alt="Zoom">
-    <button class="nav-btn-light next" onclick="event.stopPropagation(); cambiarFotoLightbox(1)">❯</button>
+    <button class="nav-btn-light next" onclick="event.stopPropagation(); cambiarFotoLightbox(-1)">❯</button>
 </div>
 
 <!-- Importamos la lógica al final para que el HTML cargue primero -->
-<script src="js/coleccion.js?v=2.5"></script>
+<script src="js/coleccion.js?v=2.6"></script>
 </body>
 </html>

@@ -383,8 +383,8 @@ function render(items) {
 
         const btnPrev = card.querySelector('.prev-btn');
         const btnNext = card.querySelector('.next-btn');
-        if(btnPrev) btnPrev.onclick = (e) => { e.stopPropagation(); cambiarFoto(realID, -1); };
-        if(btnNext) btnNext.onclick = (e) => { e.stopPropagation(); cambiarFoto(realID, 1); };
+        if(btnPrev) btnPrev.onclick = (e) => { e.stopPropagation(); cambiarFoto(realID, 1); };
+        if(btnNext) btnNext.onclick = (e) => { e.stopPropagation(); cambiarFoto(realID, -1); };
 
         card.querySelectorAll('.card-mode-btn').forEach(btn => {
             btn.onclick = () => cambiarModoTarjeta(realID, btn.dataset.mode, card);
