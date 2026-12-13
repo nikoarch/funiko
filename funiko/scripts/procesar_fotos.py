@@ -11,14 +11,14 @@ from pathlib import Path
 # ============================================================
 
 # Directorio donde están las imágenes JPG
-DIRECTORIO_IMAGENES = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Reveladas"
+DIRECTORIO_IMAGENES = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\Movil"
 
 # Fichero con:
 # nroFunko,nombreFunko
-FICHERO_LISTADO = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\lista_fotos_funkos_sesion.txt"
+FICHERO_LISTADO = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\lista_fotos_funkos_sesion_2.txt"
 
 # Subdirectorio destino
-DIRECTORIO_PROCESADOS = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Procesados"
+DIRECTORIO_PROCESADOS = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\Procesados"
 
 # JSON de salida
 FICHERO_JSON = Path(r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\BBDD_imagenes_y_videos.json")
