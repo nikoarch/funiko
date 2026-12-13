@@ -257,7 +257,7 @@ def mostrar_aviso_lightroom():
     RESET = "\033[0m"
     print(f"{ROJO}{'=' * 74}")
     print("⚠️  AVISO IMPORTANTE: EJECUTA ESTE SCRIPT ANTES DE METER LAS FOTOS EN LIGHTROOM")
-    print("    (Usa siempre las fotos originales del móvil antes de editar/exportar)")
+    print("    (Usa siempre las fotos originales del móvil antes de editar/exportar en Lr (Lightroom))")
     print(f"{'=' * 74}{RESET}\n")
 
 
