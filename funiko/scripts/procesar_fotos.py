@@ -309,19 +309,6 @@ def main():
         if "video" not in entrada:
             entrada["video"] = "#"
 
-    print(f"Se procesarán {len(bloques_imagenes)} Funkos ({len(imagenes)} imágenes):")
-    for indice_bloque, bloque in enumerate(bloques_imagenes, start=1):
-        nro_funko, nombre_funko = listado_funkos[indice_bloque - 1]
-        exif_ini = leer_fecha_exif(bloque[0])
-        exif_fin = leer_fecha_exif(bloque[-1])
-        rango = f"{exif_ini[0]} -> {exif_fin[0]}" if (exif_ini and exif_fin) else "sin EXIF (orden por nombre)"
-        print(f"  [{indice_bloque:02d}] {nro_funko} - {nombre_funko}: {bloque[0].name} .. {bloque[-1].name} ({rango})")
-
-    respuesta = input("\n¿Continuar y renombrar/mover las imágenes? (s/N): ").strip().lower()
-    if respuesta not in {"s", "si", "sí", "y", "yes"}:
-        print("Operación cancelada. No se ha movido ningún archivo.")
-        return
-
     for indice_bloque, bloque in enumerate(bloques_imagenes):
 
         nro_funko, nombre_funko = listado_funkos[indice_bloque]
