@@ -1,15 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-# ############################################################################
-# ⚠️  ¡ATENCIÓN MUY IMPORTANTE ANTES DE EJECUTAR!                           ⚠️
-# ----------------------------------------------------------------------------
-#  ESTE SCRIPT DEBE EJECUTARSE **ANTES** DE METER O PASAR LAS FOTOS POR
-#  LIGHTROOM.
-#  Las imágenes deben ser las originales recién copiadas del móvil (para
-#  conservar intactos su orden y metadatos EXIF antes de revelarlas).
-# ############################################################################
-
 import os
 import re
 import json
@@ -250,20 +241,7 @@ def guardar_json(ruta_json, datos):
         )
 
 
-def mostrar_aviso_lightroom():
-    if os.name == "nt":
-        os.system("")  # Habilita colores ANSI en consola de Windows
-    ROJO = "\033[1;91m"
-    RESET = "\033[0m"
-    print(f"{ROJO}{'=' * 74}")
-    print("⚠️  AVISO IMPORTANTE: EJECUTA ESTE SCRIPT ANTES DE METER LAS FOTOS EN LIGHTROOM")
-    print("    (Usa siempre las fotos originales del móvil antes de editar/exportar en Lr (Lightroom))")
-    print(f"{'=' * 74}{RESET}\n")
-
-
 def main():
-
-    mostrar_aviso_lightroom()
 
     directorio_imagenes = Path(DIRECTORIO_IMAGENES)
     directorio_procesados = Path(DIRECTORIO_PROCESADOS)
@@ -369,8 +347,6 @@ def main():
     print(f"Imágenes procesadas: {len(imagenes)}")
     print(f"Funkos procesados: {len(bloques_imagenes)}")
     print(f"JSON actualizado: {FICHERO_JSON}")
-    print()
-    mostrar_aviso_lightroom()
 
 
 if __name__ == "__main__":
