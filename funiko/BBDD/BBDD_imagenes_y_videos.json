@@ -543,7 +543,7 @@
         "id": "624-BATMAN",
         "nroFunko": "624",
         "nombreFunko": "BATMAN",
-        "video": "#",
+        "video": "https://www.youtube.com/watch?v=Nri3o0KFg-8",
         "imagenes": [
             "624-01-BATMAN-funko-Frente.jpg",
             "624-02-BATMAN-funko-Lateral_Izquierdo.jpg",
@@ -1797,6 +1797,420 @@
             "740-08-DARTH_MAUL-caja-Lateral_Derecho.jpg",
             "740-09-DARTH_MAUL-caja-Arriba.jpg",
             "740-10-DARTH_MAUL-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1575-DANIEL_JACKSON",
+        "nroFunko": "1575",
+        "nombreFunko": "DANIEL_JACKSON",
+        "video": "#",
+        "imagenes": [
+            "1575-01-DANIEL_JACKSON-funko-Frente.jpg",
+            "1575-02-DANIEL_JACKSON-funko-Lateral_Izquierdo.jpg",
+            "1575-03-DANIEL_JACKSON-funko-Espalda.jpg",
+            "1575-04-DANIEL_JACKSON-funko-Lateral_Derecho.jpg",
+            "1575-05-DANIEL_JACKSON-caja-Frente.jpg",
+            "1575-06-DANIEL_JACKSON-caja-Lateral_Izquierdo.jpg",
+            "1575-07-DANIEL_JACKSON-caja-Espalda.jpg",
+            "1575-08-DANIEL_JACKSON-caja-Lateral_Derecho.jpg",
+            "1575-09-DANIEL_JACKSON-caja-Arriba.jpg",
+            "1575-10-DANIEL_JACKSON-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "751-ANAKIN_SKYWALKER",
+        "nroFunko": "751",
+        "nombreFunko": "ANAKIN_SKYWALKER",
+        "video": "#",
+        "imagenes": [
+            "751-01-ANAKIN_SKYWALKER-funko-Frente.jpg",
+            "751-02-ANAKIN_SKYWALKER-funko-Lateral_Izquierdo.jpg",
+            "751-03-ANAKIN_SKYWALKER-funko-Espalda.jpg",
+            "751-04-ANAKIN_SKYWALKER-funko-Lateral_Derecho.jpg",
+            "751-05-ANAKIN_SKYWALKER-caja-Frente.jpg",
+            "751-06-ANAKIN_SKYWALKER-caja-Lateral_Izquierdo.jpg",
+            "751-07-ANAKIN_SKYWALKER-caja-Espalda.jpg",
+            "751-08-ANAKIN_SKYWALKER-caja-Lateral_Derecho.jpg",
+            "751-09-ANAKIN_SKYWALKER-caja-Arriba.jpg",
+            "751-10-ANAKIN_SKYWALKER-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1745-ARWEN",
+        "nroFunko": "1745",
+        "nombreFunko": "ARWEN",
+        "video": "#",
+        "imagenes": [
+            "1745-01-ARWEN-funko-Frente.jpg",
+            "1745-02-ARWEN-funko-Lateral_Izquierdo.jpg",
+            "1745-03-ARWEN-funko-Espalda.jpg",
+            "1745-04-ARWEN-funko-Lateral_Derecho.jpg",
+            "1745-05-ARWEN-caja-Frente.jpg",
+            "1745-06-ARWEN-caja-Lateral_Izquierdo.jpg",
+            "1745-07-ARWEN-caja-Espalda.jpg",
+            "1745-08-ARWEN-caja-Lateral_Derecho.jpg",
+            "1745-09-ARWEN-caja-Arriba.jpg",
+            "1745-10-ARWEN-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "501-LUKE_SKYWALKER",
+        "nroFunko": "501",
+        "nombreFunko": "LUKE_SKYWALKER",
+        "video": "#",
+        "imagenes": [
+            "501-01-LUKE_SKYWALKER-funko-Frente.jpg",
+            "501-02-LUKE_SKYWALKER-funko-Lateral_Izquierdo.jpg",
+            "501-03-LUKE_SKYWALKER-funko-Espalda.jpg",
+            "501-04-LUKE_SKYWALKER-funko-Lateral_Derecho.jpg",
+            "501-05-LUKE_SKYWALKER-caja-Frente.jpg",
+            "501-06-LUKE_SKYWALKER-caja-Lateral_Izquierdo.jpg",
+            "501-07-LUKE_SKYWALKER-caja-Espalda.jpg",
+            "501-08-LUKE_SKYWALKER-caja-Lateral_Derecho.jpg",
+            "501-09-LUKE_SKYWALKER-caja-Arriba.jpg",
+            "501-10-LUKE_SKYWALKER-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1753-QUARK",
+        "nroFunko": "1753",
+        "nombreFunko": "QUARK",
+        "video": "#",
+        "imagenes": [
+            "1753-01-QUARK-funko-Frente.jpg",
+            "1753-02-QUARK-funko-Lateral_Izquierdo.jpg",
+            "1753-03-QUARK-funko-Espalda.jpg",
+            "1753-04-QUARK-funko-Lateral_Derecho.jpg",
+            "1753-05-QUARK-caja-Frente.jpg",
+            "1753-06-QUARK-caja-Lateral_Izquierdo.jpg",
+            "1753-07-QUARK-caja-Espalda.jpg",
+            "1753-08-QUARK-caja-Lateral_Derecho.jpg",
+            "1753-09-QUARK-caja-Arriba.jpg",
+            "1753-10-QUARK-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1580-CAVE_TROLL",
+        "nroFunko": "1580",
+        "nombreFunko": "CAVE_TROLL",
+        "video": "#",
+        "imagenes": [
+            "1580-01-CAVE_TROLL-funko-Frente.jpg",
+            "1580-02-CAVE_TROLL-funko-Lateral_Izquierdo.jpg",
+            "1580-03-CAVE_TROLL-funko-Espalda.jpg",
+            "1580-04-CAVE_TROLL-funko-Lateral_Derecho.jpg",
+            "1580-05-CAVE_TROLL-caja-Frente.jpg",
+            "1580-06-CAVE_TROLL-caja-Lateral_Izquierdo.jpg",
+            "1580-07-CAVE_TROLL-caja-Espalda.jpg",
+            "1580-08-CAVE_TROLL-caja-Lateral_Derecho.jpg",
+            "1580-09-CAVE_TROLL-caja-Arriba.jpg",
+            "1580-10-CAVE_TROLL-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1556-RAPHAEL",
+        "nroFunko": "1556",
+        "nombreFunko": "RAPHAEL",
+        "video": "#",
+        "imagenes": [
+            "1556-01-RAPHAEL-funko-Frente.jpg",
+            "1556-02-RAPHAEL-funko-Lateral_Izquierdo.jpg",
+            "1556-03-RAPHAEL-funko-Espalda.jpg",
+            "1556-04-RAPHAEL-funko-Lateral_Derecho.jpg",
+            "1556-05-RAPHAEL-caja-Frente.jpg",
+            "1556-06-RAPHAEL-caja-Lateral_Izquierdo.jpg",
+            "1556-07-RAPHAEL-caja-Espalda.jpg",
+            "1556-08-RAPHAEL-caja-Lateral_Derecho.jpg",
+            "1556-09-RAPHAEL-caja-Arriba.jpg",
+            "1556-10-RAPHAEL-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1557-MICHELANGELO",
+        "nroFunko": "1557",
+        "nombreFunko": "MICHELANGELO",
+        "video": "#",
+        "imagenes": [
+            "1557-01-MICHELANGELO-funko-Frente.jpg",
+            "1557-02-MICHELANGELO-funko-Lateral_Izquierdo.jpg",
+            "1557-03-MICHELANGELO-funko-Espalda.jpg",
+            "1557-04-MICHELANGELO-funko-Lateral_Derecho.jpg",
+            "1557-05-MICHELANGELO-caja-Frente.jpg",
+            "1557-06-MICHELANGELO-caja-Lateral_Izquierdo.jpg",
+            "1557-07-MICHELANGELO-caja-Espalda.jpg",
+            "1557-08-MICHELANGELO-caja-Lateral_Derecho.jpg",
+            "1557-09-MICHELANGELO-caja-Arriba.jpg",
+            "1557-10-MICHELANGELO-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1555-LEONARDO",
+        "nroFunko": "1555",
+        "nombreFunko": "LEONARDO",
+        "video": "#",
+        "imagenes": [
+            "1555-01-LEONARDO-funko-Frente.jpg",
+            "1555-02-LEONARDO-funko-Lateral_Izquierdo.jpg",
+            "1555-03-LEONARDO-funko-Espalda.jpg",
+            "1555-04-LEONARDO-funko-Lateral_Derecho.jpg",
+            "1555-05-LEONARDO-caja-Frente.jpg",
+            "1555-06-LEONARDO-caja-Lateral_Izquierdo.jpg",
+            "1555-07-LEONARDO-caja-Espalda.jpg",
+            "1555-08-LEONARDO-caja-Lateral_Derecho.jpg",
+            "1555-09-LEONARDO-caja-Arriba.jpg",
+            "1555-10-LEONARDO-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1554-DONATELLO",
+        "nroFunko": "1554",
+        "nombreFunko": "DONATELLO",
+        "video": "#",
+        "imagenes": [
+            "1554-01-DONATELLO-funko-Frente.jpg",
+            "1554-02-DONATELLO-funko-Lateral_Izquierdo.jpg",
+            "1554-03-DONATELLO-funko-Espalda.jpg",
+            "1554-04-DONATELLO-funko-Lateral_Derecho.jpg",
+            "1554-05-DONATELLO-caja-Frente.jpg",
+            "1554-06-DONATELLO-caja-Lateral_Izquierdo.jpg",
+            "1554-07-DONATELLO-caja-Espalda.jpg",
+            "1554-08-DONATELLO-caja-Lateral_Derecho.jpg",
+            "1554-09-DONATELLO-caja-Arriba.jpg",
+            "1554-10-DONATELLO-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "629-OBI-WAN_KENOBI",
+        "nroFunko": "629",
+        "nombreFunko": "OBI-WAN_KENOBI",
+        "video": "#",
+        "imagenes": [
+            "629-01-OBI-WAN_KENOBI-funko-Frente.jpg",
+            "629-02-OBI-WAN_KENOBI-funko-Lateral_Izquierdo.jpg",
+            "629-03-OBI-WAN_KENOBI-funko-Espalda.jpg",
+            "629-04-OBI-WAN_KENOBI-funko-Lateral_Derecho.jpg",
+            "629-05-OBI-WAN_KENOBI-caja-Frente.jpg",
+            "629-06-OBI-WAN_KENOBI-caja-Lateral_Izquierdo.jpg",
+            "629-07-OBI-WAN_KENOBI-caja-Espalda.jpg",
+            "629-08-OBI-WAN_KENOBI-caja-Lateral_Derecho.jpg",
+            "629-09-OBI-WAN_KENOBI-caja-Arriba.jpg",
+            "629-10-OBI-WAN_KENOBI-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1573-RA",
+        "nroFunko": "1573",
+        "nombreFunko": "RA",
+        "video": "#",
+        "imagenes": [
+            "1573-01-RA-funko-Frente.jpg",
+            "1573-02-RA-funko-Lateral_Izquierdo.jpg",
+            "1573-03-RA-funko-Espalda.jpg",
+            "1573-04-RA-funko-Lateral_Derecho.jpg",
+            "1573-05-RA-caja-Frente.jpg",
+            "1573-06-RA-caja-Lateral_Izquierdo.jpg",
+            "1573-07-RA-caja-Espalda.jpg",
+            "1573-08-RA-caja-Lateral_Derecho.jpg",
+            "1573-09-RA-caja-Arriba.jpg",
+            "1573-10-RA-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1755-DATA_WITH_SPOT",
+        "nroFunko": "1755",
+        "nombreFunko": "DATA_WITH_SPOT",
+        "video": "#",
+        "imagenes": [
+            "1755-01-DATA_WITH_SPOT-funko-Frente.jpg",
+            "1755-02-DATA_WITH_SPOT-funko-Lateral_Izquierdo.jpg",
+            "1755-03-DATA_WITH_SPOT-funko-Espalda.jpg",
+            "1755-04-DATA_WITH_SPOT-funko-Lateral_Derecho.jpg",
+            "1755-05-DATA_WITH_SPOT-caja-Frente.jpg",
+            "1755-06-DATA_WITH_SPOT-caja-Lateral_Izquierdo.jpg",
+            "1755-07-DATA_WITH_SPOT-caja-Espalda.jpg",
+            "1755-08-DATA_WITH_SPOT-caja-Lateral_Derecho.jpg",
+            "1755-09-DATA_WITH_SPOT-caja-Arriba.jpg",
+            "1755-10-DATA_WITH_SPOT-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1173-TRINITY",
+        "nroFunko": "1173",
+        "nombreFunko": "TRINITY",
+        "video": "#",
+        "imagenes": [
+            "1173-01-TRINITY-funko-Frente.jpg",
+            "1173-02-TRINITY-funko-Lateral_Izquierdo.jpg",
+            "1173-03-TRINITY-funko-Espalda.jpg",
+            "1173-04-TRINITY-funko-Lateral_Derecho.jpg",
+            "1173-05-TRINITY-caja-Frente.jpg",
+            "1173-06-TRINITY-caja-Lateral_Izquierdo.jpg",
+            "1173-07-TRINITY-caja-Espalda.jpg",
+            "1173-08-TRINITY-caja-Lateral_Derecho.jpg",
+            "1173-09-TRINITY-caja-Arriba.jpg",
+            "1173-10-TRINITY-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1172-NEO",
+        "nroFunko": "1172",
+        "nombreFunko": "NEO",
+        "video": "#",
+        "imagenes": [
+            "1172-01-NEO-funko-Frente.jpg",
+            "1172-02-NEO-funko-Lateral_Izquierdo.jpg",
+            "1172-03-NEO-funko-Espalda.jpg",
+            "1172-04-NEO-funko-Lateral_Derecho.jpg",
+            "1172-05-NEO-caja-Frente.jpg",
+            "1172-06-NEO-caja-Lateral_Izquierdo.jpg",
+            "1172-07-NEO-caja-Espalda.jpg",
+            "1172-08-NEO-caja-Lateral_Derecho.jpg",
+            "1172-09-NEO-caja-Arriba.jpg",
+            "1172-10-NEO-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1660-TEAL'C",
+        "nroFunko": "1660",
+        "nombreFunko": "TEAL'C",
+        "video": "#",
+        "imagenes": [
+            "1660-01-TEAL'C-funko-Frente.jpg",
+            "1660-02-TEAL'C-funko-Lateral_Izquierdo.jpg",
+            "1660-03-TEAL'C-funko-Espalda.jpg",
+            "1660-04-TEAL'C-funko-Lateral_Derecho.jpg",
+            "1660-05-TEAL'C-caja-Frente.jpg",
+            "1660-06-TEAL'C-caja-Lateral_Izquierdo.jpg",
+            "1660-07-TEAL'C-caja-Espalda.jpg",
+            "1660-08-TEAL'C-caja-Lateral_Derecho.jpg",
+            "1660-09-TEAL'C-caja-Arriba.jpg",
+            "1660-10-TEAL'C-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1659-SAMANTHA_CARTER",
+        "nroFunko": "1659",
+        "nombreFunko": "SAMANTHA_CARTER",
+        "video": "#",
+        "imagenes": [
+            "1659-01-SAMANTHA_CARTER-funko-Frente.jpg",
+            "1659-02-SAMANTHA_CARTER-funko-Lateral_Izquierdo.jpg",
+            "1659-03-SAMANTHA_CARTER-funko-Espalda.jpg",
+            "1659-04-SAMANTHA_CARTER-funko-Lateral_Derecho.jpg",
+            "1659-05-SAMANTHA_CARTER-caja-Frente.jpg",
+            "1659-06-SAMANTHA_CARTER-caja-Lateral_Izquierdo.jpg",
+            "1659-07-SAMANTHA_CARTER-caja-Espalda.jpg",
+            "1659-08-SAMANTHA_CARTER-caja-Lateral_Derecho.jpg",
+            "1659-09-SAMANTHA_CARTER-caja-Arriba.jpg",
+            "1659-10-SAMANTHA_CARTER-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1744-NAZGUL",
+        "nroFunko": "1744",
+        "nombreFunko": "NAZGUL",
+        "video": "#",
+        "imagenes": [
+            "1744-01-NAZGUL-funko-Frente.jpg",
+            "1744-02-NAZGUL-funko-Lateral_Izquierdo.jpg",
+            "1744-03-NAZGUL-funko-Espalda.jpg",
+            "1744-04-NAZGUL-funko-Lateral_Derecho.jpg",
+            "1744-05-NAZGUL-caja-Frente.jpg",
+            "1744-06-NAZGUL-caja-Lateral_Izquierdo.jpg",
+            "1744-07-NAZGUL-caja-Espalda.jpg",
+            "1744-08-NAZGUL-caja-Lateral_Derecho.jpg",
+            "1744-09-NAZGUL-caja-Arriba.jpg",
+            "1744-10-NAZGUL-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1121-BETH_HARMON",
+        "nroFunko": "1121",
+        "nombreFunko": "BETH_HARMON",
+        "video": "#",
+        "imagenes": [
+            "1121-01-BETH_HARMON-funko-Frente.jpg",
+            "1121-02-BETH_HARMON-funko-Lateral_Izquierdo.jpg",
+            "1121-03-BETH_HARMON-funko-Espalda.jpg",
+            "1121-04-BETH_HARMON-funko-Lateral_Derecho.jpg",
+            "1121-05-BETH_HARMON-caja-Frente.jpg",
+            "1121-06-BETH_HARMON-caja-Lateral_Izquierdo.jpg",
+            "1121-07-BETH_HARMON-caja-Espalda.jpg",
+            "1121-08-BETH_HARMON-caja-Lateral_Derecho.jpg",
+            "1121-09-BETH_HARMON-caja-Arriba.jpg",
+            "1121-10-BETH_HARMON-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "763-LUKE_SKYWALKER_(RED_5)",
+        "nroFunko": "763",
+        "nombreFunko": "LUKE_SKYWALKER_(RED_5)",
+        "video": "#",
+        "imagenes": [
+            "763-01-LUKE_SKYWALKER_(RED_5)-funko-Frente.jpg",
+            "763-02-LUKE_SKYWALKER_(RED_5)-funko-Lateral_Izquierdo.jpg",
+            "763-03-LUKE_SKYWALKER_(RED_5)-funko-Espalda.jpg",
+            "763-04-LUKE_SKYWALKER_(RED_5)-funko-Lateral_Derecho.jpg",
+            "763-05-LUKE_SKYWALKER_(RED_5)-caja-Frente.jpg",
+            "763-06-LUKE_SKYWALKER_(RED_5)-caja-Lateral_Izquierdo.jpg",
+            "763-07-LUKE_SKYWALKER_(RED_5)-caja-Espalda.jpg",
+            "763-08-LUKE_SKYWALKER_(RED_5)-caja-Lateral_Derecho.jpg",
+            "763-09-LUKE_SKYWALKER_(RED_5)-caja-Arriba.jpg",
+            "763-10-LUKE_SKYWALKER_(RED_5)-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "1989-ROBOCOP",
+        "nroFunko": "1989",
+        "nombreFunko": "ROBOCOP",
+        "video": "#",
+        "imagenes": [
+            "1989-01-ROBOCOP-funko-Frente.jpg",
+            "1989-02-ROBOCOP-funko-Lateral_Izquierdo.jpg",
+            "1989-03-ROBOCOP-funko-Espalda.jpg",
+            "1989-04-ROBOCOP-funko-Lateral_Derecho.jpg",
+            "1989-05-ROBOCOP-caja-Frente.jpg",
+            "1989-06-ROBOCOP-caja-Lateral_Izquierdo.jpg",
+            "1989-07-ROBOCOP-caja-Espalda.jpg",
+            "1989-08-ROBOCOP-caja-Lateral_Derecho.jpg",
+            "1989-09-ROBOCOP-caja-Arriba.jpg",
+            "1989-10-ROBOCOP-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "599-SUPERMAN",
+        "nroFunko": "599",
+        "nombreFunko": "SUPERMAN",
+        "video": "#",
+        "imagenes": [
+            "599-01-SUPERMAN-funko-Frente.jpg",
+            "599-02-SUPERMAN-funko-Lateral_Izquierdo.jpg",
+            "599-03-SUPERMAN-funko-Espalda.jpg",
+            "599-04-SUPERMAN-funko-Lateral_Derecho.jpg",
+            "599-05-SUPERMAN-caja-Frente.jpg",
+            "599-06-SUPERMAN-caja-Lateral_Izquierdo.jpg",
+            "599-07-SUPERMAN-caja-Espalda.jpg",
+            "599-08-SUPERMAN-caja-Lateral_Derecho.jpg",
+            "599-09-SUPERMAN-caja-Arriba.jpg",
+            "599-10-SUPERMAN-caja-Abajo.jpg"
+        ]
+    },
+    {
+        "id": "785-DIRECTOR_ORSON_KRENNIC",
+        "nroFunko": "785",
+        "nombreFunko": "DIRECTOR_ORSON_KRENNIC",
+        "video": "#",
+        "imagenes": [
+            "785-01-DIRECTOR_ORSON_KRENNIC-funko-Frente.jpg",
+            "785-02-DIRECTOR_ORSON_KRENNIC-funko-Lateral_Izquierdo.jpg",
+            "785-03-DIRECTOR_ORSON_KRENNIC-funko-Espalda.jpg",
+            "785-04-DIRECTOR_ORSON_KRENNIC-funko-Lateral_Derecho.jpg",
+            "785-05-DIRECTOR_ORSON_KRENNIC-caja-Frente.jpg",
+            "785-06-DIRECTOR_ORSON_KRENNIC-caja-Lateral_Izquierdo.jpg",
+            "785-07-DIRECTOR_ORSON_KRENNIC-caja-Espalda.jpg",
+            "785-08-DIRECTOR_ORSON_KRENNIC-caja-Lateral_Derecho.jpg",
+            "785-09-DIRECTOR_ORSON_KRENNIC-caja-Arriba.jpg",
+            "785-10-DIRECTOR_ORSON_KRENNIC-caja-Abajo.jpg"
         ]
     }
 ]

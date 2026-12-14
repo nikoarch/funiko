@@ -13,14 +13,14 @@ from pathlib import Path
 # ============================================================
 
 # Directorio donde están las imágenes JPG
-DIRECTORIO_IMAGENES = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\Movil"
+DIRECTORIO_IMAGENES = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 3\Movil"
 
 # Fichero con:
 # nroFunko,nombreFunko
-FICHERO_LISTADO = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\lista_fotos_funkos_sesion_2.txt"
+FICHERO_LISTADO = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 3\lista_fotos_funkos_sesion_3.txt"
 
 # Subdirectorio destino
-DIRECTORIO_PROCESADOS = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 2\Procesados"
+DIRECTORIO_PROCESADOS = r"C:\Users\Nicolás\Desktop\Fotos_Funkos_Cajas\Sesion 3\Procesados"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 APP_DIR = SCRIPT_DIR.parent
