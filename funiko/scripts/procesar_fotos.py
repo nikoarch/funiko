@@ -9,6 +9,8 @@ import struct
 from pathlib import Path
 
 # ============================================================
+# IMPORTANTE: PARA QUE ESTO FUNCIONE BIEN, LAS FOTOS FOTOS TIENEN QUE SEGUIR UN ORDEN CONCRETO, A SABER: PRIMERO LAS 4 DEL FUNKO EN ESTE ORDEN (FRENTE, PI, DETRAS, PD) Y LUEGO
+#             LAS DE LAS CAJAS EN EL MISMO ORDEN QUE EL FUNKO Y FINALMENTE DE ARRIBA Y DE ABAJO. VISTOS DESDE ARRIBA SERIA EN SENTIDO HORARIO.
 # CONFIGURACIÓN
 # ============================================================
 
